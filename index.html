@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101522">
+<title>Saudi Downloader</title>
+<style>
+:root{color-scheme:dark;--bg:#020805;--ink:#f5fff9;--muted:#a7b8ae;--line:rgba(58,230,145,.28);--glass:rgba(5,22,14,.82);--field:#06150d;--green:#13d887;--green2:#00a968;--gold:#e9bd63;--shadow:0 22px 65px #0009}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Tahoma,sans-serif;color:var(--ink);background:radial-gradient(ellipse at 50% -15%,#064c2b 0,transparent 45%),radial-gradient(ellipse at 0 45%,#00351f 0,transparent 36%),radial-gradient(ellipse at 100% 75%,#003d24 0,transparent 34%),linear-gradient(145deg,#010503,#04130b 55%,#010503);padding:16px 16px 32px;overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;pointer-events:none;z-index:-1;border-radius:50%;filter:blur(65px)}body:before{width:390px;height:210px;right:-150px;top:150px;background:#00d87820}body:after{width:420px;height:220px;left:-170px;bottom:40px;background:#00a96820}
+body.light{color:#13251a;--ink:#13251a;--muted:#53685b;--line:#0b8e5638;--glass:#f4fff4e8;--field:#ffffff;--shadow:0 18px 50px #153a251c;background:radial-gradient(ellipse at 50% -15%,#d1f6df 0,transparent 45%),linear-gradient(145deg,#eef9f0,#e6f4e9 60%,#f7fff8)}
+.wrap{width:min(100%,1120px);margin:0 auto}.navbar{display:flex;align-items:center;gap:18px;padding:12px 17px;margin:0 auto 32px;border:1px solid #0dbb713f;border-radius:24px;background:#020a06d9;box-shadow:0 12px 38px #0007,inset 0 1px #ffffff18;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}body.light .navbar{background:#f8fff8e8}
+.brand{display:flex;align-items:center;gap:12px;margin-right:auto;font-size:clamp(17px,2.2vw,24px);font-weight:850;direction:ltr;white-space:nowrap}.brand-name span{color:var(--green)}.brand-mark{width:44px;height:44px;color:var(--gold);flex:none}.nav-actions{display:flex;align-items:center;gap:9px}.icon-btn,.lang-btn{height:42px;border:1px solid var(--line);border-radius:14px;color:var(--ink);background:#ffffff08;cursor:pointer;font:700 13px inherit}.icon-btn{width:44px;font-size:20px}.lang-btn{padding:0 13px}.hamburger{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}.hamburger span{width:19px;height:2px;border-radius:3px;background:var(--ink)}
+.hero{text-align:center;padding:14px 12px 27px}.logo{width:78px;height:78px;margin:0 auto 12px;display:grid;place-items:center;color:var(--gold);filter:drop-shadow(0 4px 14px #dcae4b35)}.logo svg{width:76px;height:76px}.eyebrow{color:var(--green);font-size:12px;font-weight:800;letter-spacing:2px;margin-bottom:8px}h1{font-size:clamp(30px,5vw,52px);line-height:1.2;letter-spacing:-1px;margin:0 0 10px;font-weight:900}h1 .green{color:var(--green)}.tagline{font-size:clamp(13px,2vw,16px);color:var(--muted);margin:0}
+.panel{border:1px solid var(--line);border-radius:26px;background:linear-gradient(145deg,#061a10eF,#020906f2);box-shadow:var(--shadow),inset 0 1px #ffffff12;backdrop-filter:blur(25px);-webkit-backdrop-filter:blur(25px)}body.light .panel{background:linear-gradient(145deg,#ffffffed,#f2fff4ed)}.home-panel{max-width:760px;margin:0 auto;padding:clamp(22px,4vw,42px);text-align:center}.page{display:none;animation:appear .22s ease}.page.active{display:block}@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}.page-title{font-size:21px;margin:0 0 8px;font-weight:850}.hint{font-size:13px;line-height:1.8;color:var(--muted);margin:0 0 22px}.code-label{display:block;text-align:right;font-size:13px;font-weight:750;color:var(--muted);margin:0 0 9px}.code-input{width:100%;max-width:510px;padding:18px 16px;border-radius:17px;border:1px solid #16c77a65;background:#020a06;color:var(--ink);font:800 26px inherit;text-align:center;letter-spacing:10px;outline:none}.code-input:focus,.field:focus{border-color:var(--green);box-shadow:0 0 0 3px #13d88720}.code-input::placeholder{color:#65786d;letter-spacing:8px}.primary,.secondary{border:1px solid #21d78a66;border-radius:15px;padding:14px 18px;font-size:14px;font-weight:850;cursor:pointer;transition:.18s}.primary{width:100%;max-width:510px;margin-top:13px;color:#00190c;background:linear-gradient(110deg,#28ef9b,#08b96e);box-shadow:0 9px 25px #00bd7130}.primary:disabled{opacity:.45;cursor:not-allowed}.secondary{color:var(--ink);background:#ffffff0d}.primary:active,.secondary:active{transform:scale(.985)}.download-icon{font-size:28px;color:var(--green);margin-bottom:8px}.trust-row{display:flex;justify-content:center;gap:clamp(16px,5vw,54px);flex-wrap:wrap;margin:22px auto 0;color:var(--muted);font-size:12px}.trust-row span{display:flex;align-items:center;gap:7px}.trust-row b{color:var(--green);font-size:17px}
+.lower-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}.small-panel{padding:22px}.section-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 16px;font-size:17px;font-weight:850}.section-heading span{color:var(--green);font-size:21px}.drop{display:block;border:1px dashed #18c77a88;border-radius:19px;padding:25px 15px;text-align:center;background:#03140b;cursor:pointer;transition:.2s}.drop:active{transform:scale(.99);background:#082817}body.light .drop{background:#f1fff5}.upload-icon{font-size:30px;color:var(--green);margin-bottom:9px}.drop strong{display:block;font-size:14px;margin-bottom:6px}.drop span{font-size:12px;color:var(--muted)}input[type=file]{display:none}.file-name{margin-top:11px;font-size:12px;color:var(--muted);overflow-wrap:anywhere}.field-label{display:block;font-size:12px;font-weight:700;margin:15px 0 8px;color:var(--muted)}.field{width:100%;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--field);color:var(--ink);font:inherit;font-size:14px;outline:none}.segment{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#0005;padding:5px;border-radius:14px;margin:0 0 16px}.segment button{border:0;border-radius:11px;padding:11px;background:transparent;color:var(--muted);font:700 13px inherit;cursor:pointer}.segment button.active{background:#0c7e4d55;color:var(--ink);box-shadow:inset 0 0 0 1px #19c77b55}.result{display:none;margin-top:15px;padding:15px;border:1px solid var(--line);border-radius:17px;background:#ffffff0b;line-height:1.8}.result.show{display:block}.result strong{display:block;margin-bottom:7px}.generated{font-size:30px;letter-spacing:8px;font-weight:900;text-align:center;padding:8px;color:var(--green);direction:ltr}.row{display:flex;gap:9px;align-items:center;justify-content:center;flex-wrap:wrap}.status{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:30px;background:#ffffff15;font-size:12px;font-weight:800;margin:7px 0}.status.good{color:#42d69a}.status.warn{color:#ffbd68}.status.unknown{color:var(--muted)}
+.progress-wrap{display:none;margin-top:14px;padding:13px;border:1px solid var(--line);border-radius:15px;background:#ffffff09}.progress-wrap.show{display:block}.progress-track{height:9px;border-radius:20px;background:#ffffff1c;overflow:hidden;margin:9px 0 6px}.progress-bar{height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,#0aa965,#37efa1);transition:width .25s ease}.progress-note{font-size:12px;color:var(--muted)}.history-list{display:grid;gap:10px;margin-top:14px}.history-item{padding:13px;border:1px solid var(--line);border-radius:15px;background:#ffffff08;overflow-wrap:anywhere}.history-item strong{display:block;font-size:13px;margin-bottom:5px}.history-meta{font-size:11px;color:var(--muted);margin-bottom:10px}.history-actions{display:flex;gap:8px;flex-wrap:wrap}.history-actions button{padding:8px 11px;border-radius:10px;border:1px solid var(--line);background:#ffffff0d;color:var(--ink);font:700 12px inherit}.empty-history{padding:20px 12px;text-align:center;color:var(--muted);font-size:13px;border:1px dashed var(--line);border-radius:15px}.home-actions{display:grid;grid-template-columns:1fr;gap:10px;margin-top:15px}.footer{text-align:center;color:var(--muted);font-size:11px;margin:25px 0 0}.saudi-mark{display:inline-flex;align-items:center;gap:8px;margin-top:8px;color:var(--gold);font-size:12px}.menu-backdrop{position:fixed;inset:0;background:#000a;z-index:8;opacity:0;pointer-events:none;transition:.2s}.menu-backdrop.open{opacity:1;pointer-events:auto}.drawer{position:fixed;z-index:9;top:0;right:0;width:min(84vw,330px);height:100dvh;padding:24px 18px;background:linear-gradient(145deg,#082719fa,#020805fa);border-left:1px solid var(--line);box-shadow:-20px 0 55px #0009;backdrop-filter:blur(30px);transform:translateX(105%);transition:transform .25s ease;overflow-y:auto;overscroll-behavior:contain}body.light .drawer{background:#f3fff6fa}.drawer.open{transform:translateX(0)}.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;font-weight:850}.menu-item{width:100%;display:flex;align-items:center;gap:12px;text-align:right;padding:15px 13px;margin:7px 0;border:1px solid transparent;border-radius:14px;background:transparent;color:var(--ink);font:700 14px inherit;cursor:pointer;min-height:49px}.menu-item:hover,.menu-item.active{background:#0a754833;border-color:#13d88744}.menu-item .mi{font-size:19px;width:24px;text-align:center;color:var(--green)}.upload-menu-item{background:#0a754833;border-color:#13d88744;font-weight:850}.menu-bottom{position:absolute;bottom:27px;right:18px;left:18px;border-top:1px solid var(--line);padding-top:12px}.coming{text-align:center;padding:42px 12px}.coming .soon{font-size:50px;color:var(--green);margin-bottom:12px}.coming h2{margin:0 0 8px}.coming p{color:var(--muted);font-size:13px}
+@media(max-width:720px){body{padding:10px 11px 25px}.navbar{gap:9px;padding:10px 11px;margin-bottom:22px;border-radius:19px}.brand{gap:8px;font-size:16px}.brand-mark{width:35px;height:35px}.nav-actions{gap:6px}.icon-btn,.lang-btn{height:39px}.icon-btn{width:39px}.lang-btn{padding:0 9px;font-size:12px}.hero{padding:8px 8px 20px}.logo,.logo svg{width:62px;height:62px}.home-panel{padding:23px 17px}.lower-grid{grid-template-columns:1fr;gap:13px}.small-panel{padding:18px}.trust-row{gap:14px}.menu-bottom{position:static;margin-top:24px}}
+</style></head>
+<body>
+<div class="menu-backdrop" id="backdrop"></div>
+<aside class="drawer" id="drawer" aria-label="قائمة الموقع">
+  <div class="drawer-head"><span data-ar="القائمة" data-en="Menu">القائمة</span><button class="icon-btn" id="closeMenu" aria-label="إغلاق القائمة">×</button></div>
+  <button class="menu-item active" data-page="home"><span class="mi">⌂</span><span data-ar="الصفحة الرئيسية" data-en="Home">الصفحة الرئيسية</span></button>
+  <button class="menu-item upload-menu-item" data-page="upload" type="button"><span class="mi">☁</span><span data-ar="رفع ملف أو رابط" data-en="Upload file or link">رفع ملف أو رابط</span></button>
+  <button class="menu-item" data-page="history" type="button"><span class="mi">◷</span><span data-ar="سجل المشاركات" data-en="Share history">سجل المشاركات</span></button>
+  <div class="menu-bottom"><button class="menu-item" data-page="soon"><span class="mi">✦</span><span data-ar="قريباً" data-en="Coming soon">قريباً</span></button></div>
+</aside>
+<main class="wrap">
+  <nav class="navbar">
+    <button class="icon-btn hamburger" id="openMenu" aria-label="فتح القائمة" aria-expanded="false"><span></span><span></span><span></span></button>
+    <div class="brand"><svg class="brand-mark" viewBox="0 0 100 100" aria-label="شعار النخلة والسيفين"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 18v39M50 20C32 4 19 12 17 22c14-3 23 2 33 10M50 20c18-16 31-8 33 2-14-3-23 2-33 10M50 20C42 1 53 1 50 20M50 20C58 1 47 1 50 20M50 57L25 82M50 57l25 25M22 78l54 0"/><path d="M25 82l-8-2m58 2 8-2"/></g></svg><div class="brand-name">Saudi <span>Downloader</span></div></div>
+    <div class="nav-actions"><button class="lang-btn" id="langBtn" type="button">English</button><button class="icon-btn" id="themeBtn" aria-label="تغيير المظهر">☾</button></div>
+  </nav>
+  <header class="hero">
+    <div class="logo" aria-label="شعار النخلة والسيفين"><svg viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 18v39M50 20C32 4 19 12 17 22c14-3 23 2 33 10M50 20c18-16 31-8 33 2-14-3-23 2-33 10M50 20C42 1 53 1 50 20M50 20C58 1 47 1 50 20M50 57L25 82M50 57l25 25M22 78l54 0"/><path d="M25 82l-8-2m58 2 8-2"/></g></svg></div>
+    <div class="eyebrow">SAUDI DOWNLOADER</div><h1><span data-ar="حمّل ملفاتك" data-en="Download your">حمّل ملفاتك</span> <span class="green" data-ar="بسهولة" data-en="files easily">بسهولة</span></h1>
+    <p class="tagline" data-ar="أدخل رمز المشاركة لتنزيل الملف مباشرة" data-en="Enter your share code to download a file">أدخل رمز المشاركة لتنزيل الملف مباشرة</p>
+  </header>
+  <section class="panel home-panel">
+    <div class="page active" id="page-home">
+      <div class="download-icon">⇩</div><h2 class="page-title" data-ar="استلام ملف" data-en="Receive a file">استلام ملف</h2>
+      <p class="hint" data-ar="أدخل رمز المشاركة المكوّن من 6 أرقام" data-en="Enter the 6-digit sharing code">أدخل رمز المشاركة المكوّن من 6 أرقام</p>
+      <label class="code-label" for="lookup" data-ar="رمز التحميل" data-en="Download code">رمز التحميل</label>
+      <input class="code-input" id="lookup" inputmode="numeric" maxlength="6" placeholder="••••••" aria-label="رمز المشاركة">
+      <button class="primary" id="get" type="button" data-ar="تنزيل الملف" data-en="Download file">تنزيل الملف</button>
+      <div class="result" id="found"></div>
+      <div class="trust-row"><span><b>✓</b><span data-ar="سهل الاستخدام" data-en="Easy to use">سهل الاستخدام</span></span><span><b>⌁</b><span data-ar="مشاركة بالرمز" data-en="Code sharing">مشاركة بالرمز</span></span><span><b>◈</b><span data-ar="واجهة آمنة" data-en="Simple interface">واجهة آمنة</span></span></div>
+    </div>
+    <div class="page" id="page-upload">
+      <h2 class="page-title" data-ar="رفع ملف أو رابط" data-en="Upload a file or link">رفع ملف أو رابط</h2><p class="hint" data-ar="اختر ملفًا من جهازك أو أضف رابطًا، ثم أنشئ رمز مشاركة." data-en="Choose a file or add a link, then create a sharing code.">اختر ملفًا من جهازك أو أضف رابطًا، ثم أنشئ رمز مشاركة.</p>
+      <div class="segment"><button class="active" id="fileMode" data-ar="رفع ملف" data-en="Upload file">رفع ملف</button><button id="linkMode" data-ar="إضافة رابط" data-en="Add link">إضافة رابط</button></div>
+      <div id="fileArea"><label class="drop" for="file"><div class="upload-icon">☁</div><strong data-ar="اضغط لاختيار ملف" data-en="Tap to choose a file">اضغط لاختيار ملف</strong><span data-ar="اختر ملفًا من الآيفون أو الكمبيوتر" data-en="Choose a file from your device">اختر ملفًا من الآيفون أو الكمبيوتر</span><div class="file-name" id="fileName">لم يتم اختيار ملف</div></label><input id="file" type="file"></div>
+      <div id="linkArea" hidden><label class="field-label" for="shareUrl" data-ar="رابط المشاركة" data-en="Share link">رابط المشاركة</label><input class="field" id="shareUrl" type="url" inputmode="url" placeholder="https://example.com"></div>
+      <button class="primary" id="create" disabled data-ar="إنشاء رمز المشاركة" data-en="Create share code">إنشاء رمز المشاركة</button>
+      <div class="progress-wrap" id="progressWrap"><strong id="progressTitle">جارٍ حفظ المشاركة...</strong><div class="progress-track"><div class="progress-bar" id="progressBar"></div></div><div class="progress-note" id="progressNote">يرجى الانتظار</div></div>
+      <div class="result" id="created"><strong>رمز المشاركة الخاص بك</strong><div class="generated" id="newCode"></div><div class="row"><button class="secondary" id="copy" type="button">نسخ الرمز</button><button class="secondary" id="copyLink" type="button">نسخ رابط الاستلام</button></div></div>
+    </div>
+    <div class="page" id="page-history"><h2 class="page-title" data-ar="سجل المشاركات" data-en="Share history">سجل المشاركات</h2><p class="hint" data-ar="المشاركات التي أنشأتها على هذا المتصفح فقط." data-en="Shares created in this browser only.">المشاركات التي أنشأتها على هذا المتصفح فقط.</p><div id="historyList" class="history-list"><div class="empty-history">جارٍ تحميل السجل...</div></div></div>
+    <div class="page" id="page-soon"><div class="coming"><div class="soon">✦</div><h2 data-ar="قريباً" data-en="Coming soon">قريباً</h2><p>coming soon</p></div></div>
+  </section>
+  <div class="lower-grid">
+    <section class="panel small-panel"><h3 class="section-heading"><span>☁</span><span data-ar="مشاركة ملفاتك" data-en="Share your files">مشاركة ملفاتك</span></h3><p class="hint" data-ar="ارفع ملفًا أو رابطًا من قائمة الموقع لتحصل على رمز مشاركة." data-en="Upload a file or link from the menu to get a share code.">ارفع ملفًا أو رابطًا من قائمة الموقع لتحصل على رمز مشاركة.</p><button class="secondary" data-page="upload" data-ar="رفع ملف أو رابط" data-en="Upload file or link">رفع ملف أو رابط</button></section>
+    <section class="panel small-panel"><h3 class="section-heading"><span>◷</span><span data-ar="سجل المشاركات" data-en="Share history">سجل المشاركات</span></h3><p class="hint" data-ar="ارجع إلى مشاركاتك السابقة وانسخ رمزها أو رابط الاستلام." data-en="Review previous shares and copy their code or receive link.">ارجع إلى مشاركاتك السابقة وانسخ رمزها أو رابط الاستلام.</p><button class="secondary" data-page="history" data-ar="عرض السجل" data-en="View history">عرض السجل</button></section>
+  </div>
+  <footer class="footer"><div>Saudi Downloader</div><div class="saudi-mark"><span>✦</span><b data-ar="صنع في المملكة العربية السعودية" data-en="Made in Saudi Arabia">صنع في المملكة العربية السعودية</b><span>✦</span></div></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let selectedFile=null, mode='file', currentPage='home';
+const DB='saudiDownloaderDB', STORE='shares';
+
+let currentLang='ar';
+function setLanguage(lang){currentLang=lang;document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-ar][data-en]').forEach(el=>{el.textContent=el.dataset[lang]});$('langBtn').textContent=lang==='ar'?'English':'العربية';try{localStorage.setItem('sd-lang',lang)}catch(e){}}
+$('langBtn').addEventListener('click',()=>setLanguage(currentLang==='ar'?'en':'ar'));
+try{setLanguage(localStorage.getItem('sd-lang')==='en'?'en':'ar')}catch(e){setLanguage('ar')}
+
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB,1);req.onupgradeneeded=()=>req.result.createObjectStore(STORE,{keyPath:'code'});req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+async function saveShare(item){const db=await openDB();return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(item);tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error)})}
+async function getShare(code){const db=await openDB();return new Promise((resolve,reject)=>{const req=db.transaction(STORE,'readonly').objectStore(STORE).get(code);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+async function getAllShares(){const db=await openDB();return new Promise((resolve,reject)=>{const req=db.transaction(STORE,'readonly').objectStore(STORE).getAll();req.onsuccess=()=>resolve(req.result||[]);req.onerror=()=>reject(req.error)})}
+function showPage(name){const target=$('page-'+name);if(!target)return;currentPage=name;if(name==='history')renderHistory();document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));target.classList.add('active');document.querySelectorAll('.menu-item[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));closeDrawer();window.scrollTo({top:0,behavior:'smooth'})}
+function closeDrawer(){$('drawer').classList.remove('open');$('backdrop').classList.remove('open')}
+function openDrawer(){$('drawer').classList.add('open');$('backdrop').classList.add('open');$('openMenu').setAttribute('aria-expanded','true')}
+function closeDrawer(){$('drawer').classList.remove('open');$('backdrop').classList.remove('open');$('openMenu').setAttribute('aria-expanded','false')}
+$('openMenu').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();$('drawer').classList.contains('open')?closeDrawer():openDrawer()});
+$('closeMenu').addEventListener('click',closeDrawer);
+$('backdrop').addEventListener('click',closeDrawer);
+document.addEventListener('click',e=>{
+ const pageButton=e.target.closest('[data-page]');
+ if(pageButton){e.preventDefault();showPage(pageButton.dataset.page);return}
+ const goButton=e.target.closest('[data-go]');
+ if(goButton){e.preventDefault();showPage(goButton.dataset.go)}
+});
+$('themeBtn').addEventListener('click',()=>{
+ document.body.classList.toggle('light');
+ const light=document.body.classList.contains('light');
+ try{localStorage.setItem('sd-theme',light?'light':'dark')}catch(e){}
+ $('themeBtn').textContent=light?'☾':'☼';
+});
+try{if(localStorage.getItem('sd-theme')==='light'){document.body.classList.add('light');$('themeBtn').textContent='☾'}}catch(e){}
+$('fileMode').onclick=()=>setMode('file');$('linkMode').onclick=()=>setMode('link');
+function setMode(next){mode=next;$('fileMode').classList.toggle('active',next==='file');$('linkMode').classList.toggle('active',next==='link');$('fileArea').hidden=next!=='file';$('linkArea').hidden=next!=='link';$('create').disabled=next==='file'?!selectedFile:!$('shareUrl').value.trim();$('created').classList.remove('show')}
+$('file').onchange=e=>{selectedFile=e.target.files[0]||null;$('fileName').textContent=selectedFile?selectedFile.name:'لم يتم اختيار ملف';$('create').disabled=!selectedFile;$('created').classList.remove('show')};
+$('shareUrl').oninput=()=>{$('create').disabled=!$('shareUrl').value.trim();$('created').classList.remove('show')};
+function makeCode(){const a=new Uint32Array(1);let n;do{crypto.getRandomValues(a);n=String(100000+(a[0]%900000))}while(false);return n}
+$('create').onclick=async()=>{
+ let item;
+ if(mode==='file'&&selectedFile)item={kind:'file',name:selectedFile.name,type:selectedFile.type||'application/octet-stream',blob:selectedFile};
+ else if(mode==='link'){const raw=$('shareUrl').value.trim();try{const u=new URL(raw);if(!['http:','https:'].includes(u.protocol))throw 0;item={kind:'link',url:u.href}}catch{$('created').innerHTML='<strong>الرابط غير صالح</strong><span>أدخل رابطًا يبدأ بـ https:// أو http://</span>';$('created').classList.add('show');return}}
+ else return;
+ const code=makeCode();item.code=code;item.createdAt=Date.now();
+ $('create').disabled=true;$('progressWrap').classList.add('show');$('progressTitle').textContent='جارٍ حفظ المشاركة...';$('progressNote').textContent='يتم حفظها في مساحة هذا المتصفح';$('progressBar').style.width='35%';$('created').classList.remove('show');
+ try{
+  await saveShare(item);
+  $('progressBar').style.width='100%';$('progressTitle').textContent='اكتمل الحفظ';$('progressNote').textContent='تم حفظ المشاركة على هذا المتصفح';
+  $('created').innerHTML='<strong>رمز المشاركة الخاص بك</strong><div class="generated" id="newCode"></div><div class="row"><button class="secondary" id="copy" type="button">نسخ الرمز</button><button class="secondary" id="copyLink" type="button">نسخ رابط الاستلام</button></div><small style="display:block;color:var(--muted);font-size:11px;margin-top:10px">رابط الاستلام يعمل فقط على نفس المتصفح حاليًا، لأن الملفات محفوظة محليًا.</small>';
+  $('newCode').textContent=code;
+  $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(code);$('copy').textContent='تم النسخ ✓'}catch{$('copy').textContent='انسخ الرمز يدويًا'}};
+  $('copyLink').onclick=async()=>{const link=location.href.split('#')[0]+'#receive='+code;try{await navigator.clipboard.writeText(link);$('copyLink').textContent='تم نسخ الرابط ✓'}catch{$('copyLink').textContent='تعذر النسخ'}};
+  $('created').classList.add('show');
+ }catch{
+  $('progressTitle').textContent='تعذر حفظ المشاركة';$('progressNote').textContent='قد لا يدعم المتصفح التخزين المحلي أو قد تكون المساحة ممتلئة.';$('progressBar').style.width='0%';
+ }finally{$('create').disabled=mode==='file'?!selectedFile:!$('shareUrl').value.trim();renderHistory()}
+};
+function formatDate(timestamp){try{return new Date(timestamp).toLocaleString('ar-SA',{dateStyle:'medium',timeStyle:'short'})}catch{return ''}}
+async function renderHistory(){
+ const list=$('historyList');if(!list)return;list.innerHTML='<div class="empty-history">جارٍ تحميل السجل...</div>';
+ try{
+  const items=(await getAllShares()).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+  if(!items.length){list.innerHTML='<div class="empty-history">لا توجد مشاركات محفوظة حتى الآن.</div>';return}
+  list.innerHTML='';
+  for(const item of items){
+   const card=document.createElement('div');card.className='history-item';
+   const title=document.createElement('strong');title.textContent=item.kind==='file'?(item.name||'ملف'):'رابط مشاركة';
+   const meta=document.createElement('div');meta.className='history-meta';meta.textContent='الرمز: '+item.code+' • '+formatDate(item.createdAt);
+   const actions=document.createElement('div');actions.className='history-actions';
+   const copy=document.createElement('button');copy.textContent='نسخ الرمز';copy.onclick=async()=>{try{await navigator.clipboard.writeText(item.code);copy.textContent='تم النسخ ✓'}catch{copy.textContent=item.code}};
+   const link=document.createElement('button');link.textContent='نسخ رابط الاستلام';link.onclick=async()=>{const url=location.href.split('#')[0]+'#receive='+item.code;try{await navigator.clipboard.writeText(url);link.textContent='تم النسخ ✓'}catch{link.textContent='تعذر النسخ'}};
+   actions.append(copy,link);card.append(title,meta,actions);list.append(card);
+  }
+ }catch{list.innerHTML='<div class="empty-history">تعذر قراءة سجل المشاركات.</div>'}
+}
+
+function inspectUrl(raw){
+ let u;try{u=new URL(raw)}catch{return {kind:'unknown',text:'رابط غير معروف'}}
+ const host=u.hostname.toLowerCase(),bad=['.zip','.mov','.country','.click','.top'];
+ const suspicious=/@|%40/.test(raw)||/^https?:\/\/\d{1,3}(\.\d{1,3}){3}/i.test(raw)||host.startsWith('xn--')||bad.some(x=>host.endsWith(x))||/(login|verify|wallet|password|account)-?(secure|confirm|update)/i.test(host);
+ if(u.protocol!=='https:')return {kind:'warn',text:'الرابط يستخدم اتصالًا غير مشفر (HTTP)'};
+ if(suspicious)return {kind:'warn',text:'ظهرت مؤشرات تستدعي الحذر'};
+ return {kind:'unknown',text:'غير معروف: لم يتم فحص سمعة الموقع'};
+}
+$('get').onclick=async()=>{
+ const code=$('lookup').value.trim(),box=$('found');box.classList.add('show');box.textContent='جارٍ البحث...';
+ if(!/^\d{6}$/.test(code)){box.innerHTML='<strong>تحقق من الرمز</strong><span>أدخل رمزًا مكوّنًا من 6 أرقام.</span>';return}
+ let item;try{item=await getShare(code)}catch{}
+ if(!item){box.innerHTML='<strong>لم يتم العثور على المشاركة</strong><span>تأكد من الرمز أو استخدم نفس المتصفح الذي أنشأ المشاركة.</span>';return}
+ box.innerHTML='';
+ const title=document.createElement('strong');title.textContent=item.kind==='file'?item.name:'رابط المشاركة';
+ box.append(title);
+ if(item.kind==='file'){
+  const a=document.createElement('a');a.href=URL.createObjectURL(item.blob);a.download=item.name;a.textContent='تنزيل الملف';a.style.cssText='display:inline-block;margin-top:10px;color:var(--ink);font-weight:800';box.append(a);
+ }else{
+  const s=inspectUrl(item.url),badge=document.createElement('div');badge.className='status '+s.kind;badge.textContent=s.kind==='warn'?'⚠ '+s.text:'? '+s.text;
+  const a=document.createElement('a');a.href=item.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='فتح الرابط';a.style.cssText='display:block;margin-top:12px;color:var(--ink);font-weight:800;overflow-wrap:anywhere';a.onclick=e=>{if(!confirm('ستفتح رابطًا خارجيًا. تأكد من أنك تثق بالمصدر.'))e.preventDefault()};
+  const disclaimer=document.createElement('small');disclaimer.textContent='هذا فحص مبدئي داخل المتصفح، وليس خدمة كشف روابط خبيثة ولا يضمن أمان الرابط.';disclaimer.style.cssText='display:block;color:var(--muted);font-size:11px;margin-top:9px';
+  box.append(badge,a,disclaimer);
+ }
+};
+$('lookup').oninput=e=>e.target.value=e.target.value.replace(/\D/g,'');
+function handleShareHash(){const match=location.hash.match(/^#receive=(\d{6})$/);if(match){showPage('home');$('lookup').value=match[1];$('get').click()}}
+handleShareHash();window.addEventListener('hashchange',handleShareHash);
+</script>
+</body>
+</html>
